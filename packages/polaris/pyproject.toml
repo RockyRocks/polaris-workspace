@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polaris"
+version = "0.1.0"
+description = "Multi-language code indexing MCP server powered by Tree-sitter"
+requires-python = ">=3.10"
+dependencies = [
+    "pydaemon",
+    "tree-sitter>=0.22",
+    "tree-sitter-languages>=1.10",
+    "click>=8.0",
+    "watchdog>=3.0",
+    "mcp>=1.0",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+embeddings = [
+    "sentence-transformers>=2.2",
+    "onnxruntime>=1.16",
+]
+dev = ["pytest", "pytest-asyncio", "pytest-cov", "ruff", "mypy"]
+
+[project.scripts]
+polaris = "polaris.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
